@@ -7,6 +7,26 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - **Sync-checkboxsemantiek:** `[ ]` = sync/test voor die variant is nog niet uitgevoerd; `[x]` = uitgevoerd, met vermelding van het type (`bronwijziging`, `documentatie-sync`, `staging-geverifieerd`, `live-deployed`). Wie de wijziging doorvoert, vinkt af — met verwijzing naar de commit of PR waar dat vastligt.
 - Een open `[ ]`-vinkje bij een variant **blokkeert** een live-wissel naar die variant totdat de sync is uitgevoerd en afgevinkt (zie het wissel-overzicht in `STATUS.md`, stap 1).
 
+## [2026-11-29] - Fase 5: live-wissel variant A naar proef.bbss.pro
+### auteur
+- Vibe (regisseur-bouwer) in Ronde 4 (issue #7, PR #8); route (livegang op een echt subdomein van het eigenaarsdomein, host proef.bbss.pro) goedgekeurd door Ben TurnOK (projecteigenaar) op 29-11-2026.
+### reden
+- Fase 5 van de startchecklist (docs/checklist.html): de eerste livegang van de klantkopie. De proef heeft geen echt klantdomein; met het door de projecteigenaar beschikbaar gestelde subdomein proef.bbss.pro (Cloudflare Pages, zelfde account als de staging-host) wordt de complete live-wissel gerepeteerd: vastgelegde goedkeuring, statuscommit vóór DNS, en na de merge de DNS-koppeling met de productie-build (indexeerbaar).
+### Gewijzigd
+- `STATUS.md`: livegang vastgelegd in één wissel-commit — `live_domain` → `proef.bbss.pro`, `live_variant: a`, `variants.a.status: live` (B en C blijven standby), `last_switch` volledig gevuld (date 2026-11-29, from_variant null, to_variant a, approved_by "Ben TurnOK (projecteigenaar)", approval_ref issue 7, rollback_target staging-deployment f36ea547 op bsss-proef-final-4.pages.dev, built_by Vibe (regisseur, via GitHub API), reviewed_by Ben TurnOK (PR-keuring)); tabel-rij Variant A synchroon op `LIVE`; intro, live-domein-bullet en approver-parafrase synchroon.
+- `scripts/validate-governance.mjs`: `ALLOWED_HOSTS` uitgebreid met `proef.bbss.pro` (live-host variant A, subdomein van het eigenaarsdomein — bewuste klantkopie-uitzondering met comment).
+- `scripts/test/validators.test.mjs`: e2e-naalden synchroon met de live-stand — standby-hoofddomein-fixtures (preview_url én tabel-rij) verplaatst naar Variant B, de live-approver-test nullt de ingevulde `last_switch`-velden, en de LIVE/live-normalisatie blijft gedekt.
+- `docs/index.html`, `docs/checklist.html` (badge) en `variant-a-edge/README.md`: live-status synchroon (Variant A `LIVE`, live-URL `proef.bbss.pro`).
+### Live-wissel (volgens de wissel-conventies)
+- Vóórstatus: `live_variant: none` (alle varianten `STANDBY`). Nástatus: `live_variant: a` (Variant A `LIVE`, B/C `STANDBY`) — atomair in één commit.
+- Approver: Ben TurnOK (projecteigenaar) — vastgelegd in `STATUS.md` (`last_switch.approved_by` + `approval_ref`: issue 7, routekeuze 29-11-2026).
+- Routecontrole + DNS: pas ná de merge van deze PR — Cloudflare Pages custom domain `proef.bbss.pro` + DNS-record; productie-build (`node variant-a-edge/src/build.mjs --production`, indexeerbaar); healthcheck op live daarna; resultaten worden in een aparte statuscommit vastgelegd (`deploy_commit` + `test_status`).
+- Rollbackdoel: staging-deployment f36ea547 op bsss-proef-final-4.pages.dev (DNS-record verwijderen, status terug naar none/standby) — bij falen DNS én `STATUS.md` terug.
+### Sync-status naar varianten
+- [x] Variant A (Edge / Node-renderer) — live-deployed: staging-geverifieerd (Fase 4, deployment f36ea547, healthcheck pass 2026-11-29) én wissel naar `LIVE` vastgelegd in deze ronde met vastgelegde goedkeuring (issue 7); de DNS-koppeling + productie-deploy + healthcheck op `proef.bbss.pro` volgen direct na de merge en worden in een aparte statuscommit vastgelegd
+- [ ] Variant B (WordPress) — n.v.t. in deze proef (geen B-omgeving; sync vereist vóór een eventuele livegang van B)
+- [ ] Variant C (Next.js / App) — n.v.t. in deze proef (idem)
+
 ## [2026-11-28] - Fase 4: variant A naar Cloudflare Pages staging
 ### auteur
 - Vibe (regisseur-bouwer) in Ronde 3 (issue #5, PR #6); route (Cloudflare Pages, URL ook in STATUS.md) goedgekeurd door BenjaminSmitBBsS (projecteigenaar).
