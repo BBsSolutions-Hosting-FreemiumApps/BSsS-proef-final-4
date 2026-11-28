@@ -6,8 +6,8 @@
     "visibility": "internal",
     "render": "nooit op publieke pagina's — alleen intern/bron",
     "language": "nl",
-    "brandName": "[Klantnaam]",
-    "domain": "[live-domein]"
+    "brandName": "BSsS-proef-final-4",
+    "domain": "www.bsss-proef-final-4.example"
   },
   "navigation": {
     "header": [
@@ -36,7 +36,7 @@
     {
       "id": "home",
       "slug": "/",
-      "title": "[Klantnaam] — Heldere oplossingen die direct werken",
+      "title": "BSsS-proef-final-4 — Heldere oplossingen die direct werken",
       "description": "Kernomschrijving van het aanbod, de doelgroep en het belangrijkste resultaat voor de klant.",
       "sections": [
         {
@@ -68,7 +68,7 @@
     {
       "id": "diensten",
       "slug": "/diensten",
-      "title": "Diensten — [Klantnaam]",
+      "title": "Diensten — BSsS-proef-final-4",
       "description": "Overzicht van de belangrijkste diensten en werkwijze.",
       "sections": [
         {
@@ -81,7 +81,7 @@
     {
       "id": "over-ons",
       "slug": "/over-ons",
-      "title": "Over ons — [Klantnaam]",
+      "title": "Over ons — BSsS-proef-final-4",
       "description": "Korte introductie van het team, de werkwijze en de achtergrond van het bedrijf.",
       "sections": [
         {
@@ -94,7 +94,7 @@
     {
       "id": "contact",
       "slug": "/contact",
-      "title": "Contact — [Klantnaam]",
+      "title": "Contact — BSsS-proef-final-4",
       "description": "Neem direct contact op voor vragen of een vrijblijvend gesprek.",
       "sections": [
         {
@@ -107,7 +107,7 @@
     {
       "id": "privacy",
       "slug": "/privacy",
-      "title": "Privacy — [Klantnaam]",
+      "title": "Privacy — BSsS-proef-final-4",
       "description": "Privacyverklaring en informatie over de verwerking van persoonsgegevens.",
       "sections": [
         {

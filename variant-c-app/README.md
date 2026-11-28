@@ -13,7 +13,7 @@ Deze variant gebruikt **Next.js** (of een alternatieve headless CMS-opzet zoals 
 1. **Synchronisatie:** Haal altijd de nieuwste versie van `tokens.json`/`tokens.css` en `pages.json` op voordat je wijzigingen doorvoert.
 2. **Lokale ontwikkeling:** Draai Next.js (`npm run dev` of `next dev`).
 3. **Testen:** Controleer op desktop/mobiel: layout, links, formulieren, console-fouten en build-fouten.
-4. **Deploy:** Na goedkeuring wordt de app gepusht naar `https://c.klantnaam.example` (preview-placeholder, DNS-neutraal) met `X-Robots-Tag: noindex, nofollow` op de preview-omgeving.
+4. **Deploy:** Na goedkeuring wordt de app gepusht naar `https://c.bsss-proef-final-4.example` (preview-placeholder, DNS-neutraal) met `X-Robots-Tag: noindex, nofollow` op de preview-omgeving.
 5. **Live-wissel (status altijd vóór DNS):** bij een wissel naar deze variant eerst `STATUS.md` bijwerken in één statuscommit — oude variant op `STANDBY` én deze variant op `LIVE`, atomair — en pas daarna DNS/routing muteren; daarna verificatie op live en rollback (DNS én status terug) bij falen. Zie het wissel-overzicht in `STATUS.md`.
 
 ## Preview & debug (publieke pagina's)

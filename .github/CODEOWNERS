@@ -1,10 +1,9 @@
 # CODEOWNERS — verplichte review voor kritieke paden
 # Laatste matchende regel geldt. Zie AGENTS.md (sectie 4, Afdwinging).
 #
-# Template-stand: @BenjaminSmitBBsS (eigenaar van de template) is owner,
+# Klantkopie: @BenjaminSmitBBsS (projecteigenaar van de klantkopie BSsS-proef-final-4) is owner,
 # zodat dit bestand geldig is en review-eisen afdwingt.
-# Bij de klantkopie: vervang @BenjaminSmitBBsS overal door de eigen
-# GitHub-gebruiker of het eigen team — dit is een verplichte stap
+# De CODEOWNERS-stap uit Fase 1 is hiermee uitgevoerd en bevestigd
 # (zie MIGRATION.md sectie 4 en docs/checklist.html, fase 1).
 
 # Bron van waarheid — Basis 0 (content, schema's, tokens, Figma-afspraken)

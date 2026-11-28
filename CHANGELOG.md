@@ -7,6 +7,23 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - **Sync-checkboxsemantiek:** `[ ]` = sync/test voor die variant is nog niet uitgevoerd; `[x]` = uitgevoerd, met vermelding van het type (`bronwijziging`, `documentatie-sync`, `staging-geverifieerd`, `live-deployed`). Wie de wijziging doorvoert, vinkt af — met verwijzing naar de commit of PR waar dat vastligt.
 - Een open `[ ]`-vinkje bij een variant **blokkeert** een live-wissel naar die variant totdat de sync is uitgevoerd en afgevinkt (zie het wissel-overzicht in `STATUS.md`, stap 1).
 
+## [2026-11-28] - Klantkopie gestart (BSsS-proef-final-4)
+### auteur
+- BenjaminSmitBBsS (projecteigenaar) — plan goedgekeurd; uitgevoerd door Vibe (regisseur-bouwer) in Ronde 1 (issue #1, PR #2).
+### reden
+- Eerste echte klantkopie van de agency-starter-4layers-template (main d94cc44, 71 tests groen): Fase 1-placeholders ingevuld voor klant BSsS-proef-final-4 met variant A (Edge) als gewenste route. Proef zonder echt domein: DNS-neutrale `.example`-domeins behouden (klantnaam wel doorgezet: `bsss-proef-final-4.example`).
+### Gewijzigd
+- `[Klantnaam]` → `BSsS-proef-final-4` (STATUS.md, basis-0/content/pages.json, basis-0/figma/README.md, docs).
+- `[live-domein]` → `www.bsss-proef-final-4.example`; `klantnaam.example` → `bsss-proef-final-4.example` (STATUS.md, docs/index.html, variant-READMEs); test-naalden in scripts/test/validators.test.mjs synchroon meegenomen.
+- `github.com/[org]/[repo]` → eigen repo-URL (README.md, docs/index.html).
+- `.github/CODEOWNERS`: `@BenjaminSmitBBsS` bevestigd als owner van de klantkopie (comment naar klantkopie-stand).
+- STATUS.md-herkomst: variant A `basis0_commit` = kopie-start `d94cc44`; template-rondereferenties vervangen door klantkopie-notities. `live_variant` blijft `none` (geen live-wissel in deze ronde).
+- README.md en docs/index.html: kopieer-instructiesecties vervangen door herkomst-secties.
+### Sync-status naar varianten
+- [x] Variant A (Edge / Node-renderer) — bronwijziging: Fase 1-doorvoering in deze ronde (issue #1, PR #2)
+- [x] Variant B (WordPress) — documentatie-sync: README-domeinplaceholders doorgezet (PR #2)
+- [x] Variant C (Next.js / App) — documentatie-sync: idem (PR #2)
+
 ## [2026-11-28] - Initiële setup
 ### auteur
 - BENjamin Smit (projecteigenaar) — repo-aanmaak en initiële governance-bestanden.

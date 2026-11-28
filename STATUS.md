@@ -1,8 +1,8 @@
 ---
 # Machine-leesbare status (schema versie 1) — houd dit blok synchroon met de tabel hieronder.
 schema_version: 1
-project: "[Klantnaam]"
-live_domain: "www.klantnaam.example"   # bestemming voor de LIVE-variant; DNS-neutrale placeholder, nooit actieve status van een STANDBY-variant
+project: "BSsS-proef-final-4"
+live_domain: "www.bsss-proef-final-4.example"   # bestemming voor de LIVE-variant; DNS-neutrale placeholder, nooit actieve status van een STANDBY-variant
 live_variant: none                     # none | a | b | c — maximaal 1 variant live (0 in de template)
 last_switch:                           # verplicht in te vullen bij elke live-wissel
   date: null                           # ISO 8601-datum van de wissel
@@ -16,40 +16,40 @@ last_switch:                           # verplicht in te vullen bij elke live-wi
 variants:
   a:
     status: standby                    # standby | live
-    preview_url: "https://a.klantnaam.example"
-    basis0_commit: "cfbdd837e6eb47934b01dbf4fc5a19370cda91ac"  # laatste gesynchroniseerde basis-0-commit (Ronde 4; Variant A-code synchroon in Ronde 5, commit 91eb1cc)
-    deploy_commit: "n.v.t. (template)" # in de template draait geen preview-deploy — preview_url is een DNS-neutrale placeholder
-    test_status: "pass 2026-11-28 — node --test, 71 tests (Ronde 15, PR vibe/ronde-15-middel-fixes; daarvoor 39 tests, Ronde 14, PR vibe/ronde-14-hoog-fixes; daarvoor 29 tests, Ronde 13, PR vibe/ronde-13-hoog-fixes; daarvoor 19 tests, Ronde 5, commit 91eb1cc)"  # staging-preview n.v.t. in de template
+    preview_url: "https://a.bsss-proef-final-4.example"
+    basis0_commit: "d94cc443607078f7c09cbf85f8487b4dcc3aaac8"  # kopie-start: identiek aan agency-starter-4layers main d94cc44 (28-11-2026)
+    deploy_commit: "n.v.t. (proef)" # in deze proef draait geen preview-deploy — preview_url is een DNS-neutrale placeholder
+    test_status: "pass 2026-11-28 — node --test, 71 tests (overgenomen van agency-starter-4layers main d94cc44; CI-run in deze repo via PR #2)"  # staging-preview n.v.t. in deze proef
   b:
     status: standby
-    preview_url: "https://staging.klantnaam.example"
+    preview_url: "https://staging.bsss-proef-final-4.example"
     basis0_commit: null
     deploy_commit: null
     test_status: null
   c:
     status: standby
-    preview_url: "https://c.klantnaam.example"
+    preview_url: "https://c.bsss-proef-final-4.example"
     basis0_commit: null
     deploy_commit: null
     test_status: null
 ---
 
-# Project Status — [Klantnaam]
+# Project Status — BSsS-proef-final-4
 
-> Template-stand: in de starter is nog **geen** variant `LIVE`. Bij de eerste livegang wordt in de klantkopie exact **één** variant (A, B of C) aangewezen als `LIVE` — maximaal 1 live.
+> Klantkopie-stand (BSsS-proef-final-4): nog **geen** variant `LIVE`. Gewenste route voor dit project: variant A (Edge). Bij de eerste livegang wordt exact **één** variant (A, B of C) aangewezen als `LIVE` — maximaal 1 live.
 
 De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de tabel hieronder is de mens-leesbare weergave ervan. Invarianten: `live_variant` is hooguit één variant (`none` in de template); als `live_variant` een variant is, staat `variants.<id>.status` op `live` en alle overige op `standby`; een `STANDBY`-variant heeft nooit het hoofddomein als actieve URL. Houd frontmatter en tabel altijd synchroon — ze worden in één statuscommit bijgewerkt.
 
-- **Live domein (bestemming voor de LIVE-variant):** `https://www.klantnaam.example` (DNS-neutrale placeholder — in te vullen in de klantkopie)
-- **Actieve LIVE-variant:** geen (template) — kies A, B of C bij de eerste livegang
-- **Laatste sync met Basis 0:** Variant A synchroon t/m `cfbdd83` (Ronde 5, tests `pass 2026-11-28` — zie frontmatter); B en C: n.v.t. (template)
+- **Live domein (bestemming voor de LIVE-variant):** `https://www.bsss-proef-final-4.example` (DNS-neutrale placeholder — proef zonder echt domein; te vervangen bij klantprovisioning)
+- **Actieve LIVE-variant:** geen (klantkopie) — gewenste route: variant A (Edge); LIVE pas bij de eerste livegang (Fase 5, status altijd vóór DNS)
+- **Laatste sync met Basis 0:** Variant A synchroon met de kopie-start (`d94cc44`, tests `pass 2026-11-28` — zie frontmatter); B en C: n.v.t. (klantkopie)
 
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
 | **Basis 0** | Figma + Tokens + Content | `BRON` | `/basis-0/` (intern) |
-| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `STANDBY` | `https://a.klantnaam.example` (staging/preview-placeholder) |
-| **Variant B** | WordPress + CrocoBuilder | `STANDBY` | `https://staging.klantnaam.example` (staging-placeholder — het hoofddomein is bestemming, geen actieve status) |
-| **Variant C** | Next.js / Sanity | `STANDBY` | `https://c.klantnaam.example` (staging/preview-placeholder) |
+| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `STANDBY` | `https://a.bsss-proef-final-4.example` (staging/preview-placeholder) |
+| **Variant B** | WordPress + CrocoBuilder | `STANDBY` | `https://staging.bsss-proef-final-4.example` (staging-placeholder — het hoofddomein is bestemming, geen actieve status) |
+| **Variant C** | Next.js / Sanity | `STANDBY` | `https://c.bsss-proef-final-4.example` (staging/preview-placeholder) |
 
 ## Kort wissel-overzicht (maximaal 1 variant LIVE — status altijd vóór DNS)
 1. Controleer of de doelvariant synchroon loopt met `basis-0/` en `CHANGELOG.md`: `synchroon` = `variants.<id>.basis0_commit` is ingevuld en gelijk aan de commit van de doorgevoerde basis-0-wijziging, én er staat geen open sync-vinkje (`[ ]`) voor die variant in `CHANGELOG.md`.

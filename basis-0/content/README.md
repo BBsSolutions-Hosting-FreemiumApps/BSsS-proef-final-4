@@ -13,7 +13,7 @@
 2. Debug- of broninfo is alleen toegestaan via een afgeschermde debugweergave (bijv. `?debug=1`) op staging — altijd `noindex` én achter authenticatie (bijv. HTTP basic auth) — in een ingeklapt `<details>`-blok onderaan de pagina; nooit prominent en nooit op de live-omgeving.
 3. Elke staging/preview-URL krijgt `noindex, nofollow` (`<meta name="robots" content="noindex, nofollow">` of `X-Robots-Tag: noindex, nofollow`).
 4. Houd `navigation` en `pages[]` consistent: elke slug in de navigatie verwijst naar een bestaande pagina in `pages[]`, zodat renderers nooit links naar niet-bestaande pagina's (404's) produceren.
-5. Houd de template neutraal: placeholders zoals `[Klantnaam]` en `[live-domein]` zijn bedoeld voor de klantkopie, geen echte testdata; domeinplaceholders zijn DNS-neutraal (`.example`/`.invalid`).
+5. Klantkopie: klantspecifieke waarden zijn ingevuld (BSsS-proef-final-4); domeinverwijzingen blijven DNS-neutraal (`.example`/`.invalid`) tot klantprovisioning.
 
 ## Toegestane `sections[].type`-waarden
 Het schema (`pages.schema.json`) definieert de toegestane `type`-waarden en verplichte velden per sectie — renderers hoeven zo nooit te gokken:
