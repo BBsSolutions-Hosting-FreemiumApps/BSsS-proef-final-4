@@ -176,6 +176,7 @@ if (isMain) {
     'json-schema.org', 'devin.ai', 'www.w3.org', 'w3.org', 'ietf.org', 'rfc-editor.org',
     'github.com',  // infrastructuur-host (klikbare GitHub-verwijzingen in docs/; geen klantdomein)
     'localhost',   // lokale preview-server (serve.mjs)
+    'bsss-proef-final-4.pages.dev', // staging-host variant A (Fase 4, Cloudflare Pages, noindex) — bewuste klantkopie-uitzondering; zie STATUS.md variants.a.preview_url
   ]);
   // CHANGELOG-vrijstelling BEWUST BEPERKT (gedocumenteerd): het log documenteert historisch
   // (Ronde 1) welke placeholder-domeinen zijn vervangen — alléén die vier historische namen
