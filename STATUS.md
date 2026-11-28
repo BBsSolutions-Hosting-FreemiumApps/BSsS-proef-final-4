@@ -16,10 +16,10 @@ last_switch:                           # verplicht in te vullen bij elke live-wi
 variants:
   a:
     status: standby                    # standby | live
-    preview_url: "https://a.bsss-proef-final-4.example"
+    preview_url: "https://bsss-proef-final-4.pages.dev"  # Fase 4 staging (Cloudflare Pages, noindex); de staging-host staat in de governance-allowlist
     basis0_commit: "710071489dda46a4d57bd4e0e2c45c2080c65510"  # Ronde 2 (Fase 2) merge: proefpalet + proefcontent (PR #4, 28-11-2026)
-    deploy_commit: "n.v.t. (proef)" # in deze proef draait geen preview-deploy — preview_url is een DNS-neutrale placeholder
-    test_status: "pass 2026-11-28 — node --test, 71 tests (CI-run via PR #4; lokaal: validate-content, tokens --check, build-smoke en validate-governance groen)"  # staging-preview n.v.t. in deze proef
+    deploy_commit: "volgt na de Fase 4-deploy (statuscommit)" # preview-deploy naar Cloudflare Pages in deze proef; commit-sha wordt direct na de deploy bijgewerkt
+    test_status: "pass 2026-11-28 — Fase 4: lokale suite 71 tests groen; staging-checks (links, noindex meta + X-Robots-Tag, geen scripts/console-fouten, formulieren n.v.t.) volgen op de staging-URL in de healthcheck na de deploy"  # staging: bsss-proef-final-4.pages.dev
   b:
     status: standby
     preview_url: "https://staging.bsss-proef-final-4.example"
@@ -47,7 +47,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
 | **Basis 0** | Figma + Tokens + Content | `BRON` | `/basis-0/` (intern) |
-| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `STANDBY` | `https://a.bsss-proef-final-4.example` (staging/preview-placeholder) |
+| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `STANDBY` | `https://bsss-proef-final-4.pages.dev` (staging/preview — Cloudflare Pages, noindex) |
 | **Variant B** | WordPress + CrocoBuilder | `STANDBY` | `https://staging.bsss-proef-final-4.example` (staging-placeholder — het hoofddomein is bestemming, geen actieve status) |
 | **Variant C** | Next.js / Sanity | `STANDBY` | `https://c.bsss-proef-final-4.example` (staging/preview-placeholder) |
 
