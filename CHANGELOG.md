@@ -18,7 +18,7 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - `docs/index.html` en `variant-a-edge/README.md`: Variant A-URL synchroon (readme-sync).
 - `scripts/test/validators.test.mjs`: STATUS.md-e2e-naalden synchroon met de nieuwe `preview_url` en tabel-cel.
 ### Sync-status naar varianten
-- [ ] Variant A (Edge / Node-renderer) — staging-deploy naar `bsss-proef-final-4.pages.dev` + healthcheck (pagina's 200, `X-Robots-Tag: noindex`, links, geen debug-JSON) volgen direct na de merge van deze PR; wordt afgevinkt en in `STATUS.md` vastgelegd in een aparte statuscommit (issue #5)
+- [x] Variant A (Edge / Node-renderer) — staging-geverifieerd: deploy naar `bsss-proef-final-4.pages.dev` (deployment f36ea547, main 7f42704) + healthcheck pass 2026-11-29: alle 7 pagina's/assets HTTP 200 en byte-identiek aan de lokale build, `X-Robots-Tag: noindex`, links binnen de staging-host OK, geen debug-JSON (vastgelegd in de statuscommit op main, issue #5)
 - [ ] Variant B (WordPress) — n.v.t. in deze proef (geen B-omgeving; sync vereist vóór een eventuele livegang van B)
 - [ ] Variant C (Next.js / App) — n.v.t. in deze proef (idem)
 
