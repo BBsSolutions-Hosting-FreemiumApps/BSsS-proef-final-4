@@ -3,7 +3,7 @@
 Deze map bewaart de ontwerpafspraken en bronlinks voor het Figma-bestand dat hoort bij **Basis 0**. Design tokens (`basis-0/tokens/tokens.json` — enige bron; `tokens.css` wordt hieruit gegenereerd) en content (`basis-0/content/pages.json`) blijven leidend voor de synchronisatie naar de varianten.
 
 ## Project- en ontwerpgegevens
-- **Klant / Project:** [Klantnaam]
+- **Klant / Project:** BSsS-proef-final-4
 - **Figma-bestand:** [Plak hier de URL naar het Figma-bestand]
 - **Laatste token-sync:** 2026-11-28
 

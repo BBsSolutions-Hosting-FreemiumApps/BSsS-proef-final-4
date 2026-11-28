@@ -54,7 +54,7 @@ export function assertNoInternalLeak(output, source, { allowValues = [] } = {}) 
   // 4. Veldlek: élke losse stringwaarde uit een interne top-level key is óók een naald (ruw én
   //    geëscapet) — een waarde zonder key eromheen mag óók niet doorgaan. Uitzonderingen:
   //    gedeelde placeholders (bijv. [Klantnaam]), waarden die óók in de publieke whitelist
-  //    voorkomen (gedeeld, dus geen intern lek), te korte waarden (< 4 tekens, bijv. "nl" —
+  //    voorkomen of als deel daarvan (gedeeld, dus geen intern lek), te korte waarden (< 4 tekens, bijv. "nl" —
   //    false-positive-gevoelig) en expliciete allowValues (gedeelde identifiers, zie server.mjs).
   const allowed = new Set(allowValues);
   const publicValuesArr = [];
@@ -63,7 +63,18 @@ export function assertNoInternalLeak(output, source, { allowValues = [] } = {}) 
   const PLACEHOLDER = /^\[[^\]]+\]$/;
   for (const key of internalTopLevelKeys(source)) {
     for (const value of collectStringValues(source[key])) {
-      if (value.length < 4 || PLACEHOLDER.test(value) || publicValues.has(value) || allowed.has(value)) continue;
+      // Gedeelde waarden zijn géén lek: exact voorkomend in de publieke whitelist, óf als
+      // deel van een publieke waarde (in de template was meta.brandName een placeholder als
+      // [Klantnaam]; in een klantkopie is het de echte klantnaam, die ook in de publieke
+      // paginatitels staat).
+      if (
+        value.length < 4 ||
+        PLACEHOLDER.test(value) ||
+        publicValues.has(value) ||
+        allowed.has(value) ||
+        [...publicValues].some((pv) => pv.includes(value))
+      )
+        continue;
       if (matches(value)) problems.push(`interne veldwaarde uit "${key}" lekt los in de output`);
     }
   }

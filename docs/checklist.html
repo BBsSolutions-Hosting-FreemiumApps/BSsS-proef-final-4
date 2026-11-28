@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Interactieve startchecklist voor het beginnen van een website met de agency-starter-4layers-template: afvinken per fase, export als GitHub-issue of download als Markdown.">
-  <title>agency-starter-4layers — Startchecklist website</title>
+  <meta name="description" content="Interactieve startchecklist voor het beginnen van een website voor de klantkopie BSsS-proef-final-4 (agency-starter-4layers-template): afvinken per fase, export als GitHub-issue of download als Markdown.">
+  <title>BSsS-proef-final-4 — Startchecklist website</title>
   <!--
     Interactieve startchecklist, onderdeel van de GitHub Pages-site (Pages-source: main /docs).
     Stijgt bewust zelfstandig, zonder koppeling naar basis-0/tokens/tokens.css, zodat er geen
@@ -64,7 +64,7 @@
       <div class="card">
         <p>Vink per fase af wat al geregeld is. De vinkjes worden alleen in deze browser bewaard (per projectnaam). Voor een duurzame vastlegging: exporteer naar een GitHub-issue.</p>
         <label for="project">Projectnaam (klant)</label>
-        <input type="text" id="project" placeholder="[Klantnaam]">
+        <input type="text" id="project" placeholder="BSsS-proef-final-4">
         <p id="totaal">0 van 0 afgevinkt</p>
         <button id="exportBtn" type="button">Exporteer als GitHub-issue</button>
         <button id="downloadBtn" type="button" class="secondary">Download als Markdown</button>
@@ -183,7 +183,7 @@
       }
       function md() {
         var its = items();
-        var p = (state.project || '').trim() || '[Klantnaam]';
+        var p = (state.project || '').trim() || 'BSsS-proef-final-4';
         var lines = [];
         lines.push('# Website-start — ' + p);
         lines.push('');

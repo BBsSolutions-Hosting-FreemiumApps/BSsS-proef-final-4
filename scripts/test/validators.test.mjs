@@ -79,10 +79,10 @@ test('parseCssVars + driftIssues: drift-check op NAAM plus WAARDE (beide richtin
 // ---------- unit: validate-governance helpers ----------
 
 test('hostOf: scheme/poort/pad eraf, lowercase — exacte host (geen substring)', () => {
-  assert.equal(hostOf('https://www.klantnaam.example/path'), 'www.klantnaam.example');
-  assert.equal(hostOf('https://a.klantnaam.example:8080/x'), 'a.klantnaam.example');
-  assert.equal(hostOf('www.klantnaam.example'), 'www.klantnaam.example');
-  assert.notEqual(hostOf('https://www.klantnaam.example.evil.example'), hostOf('https://www.klantnaam.example'));
+  assert.equal(hostOf('https://www.bsss-proef-final-4.example/path'), 'www.bsss-proef-final-4.example');
+  assert.equal(hostOf('https://a.bsss-proef-final-4.example:8080/x'), 'a.bsss-proef-final-4.example');
+  assert.equal(hostOf('www.bsss-proef-final-4.example'), 'www.bsss-proef-final-4.example');
+  assert.notEqual(hostOf('https://www.bsss-proef-final-4.example.evil.example'), hostOf('https://www.bsss-proef-final-4.example'));
 });
 
 test('normalizeStatus: LIVE/live/STANDBY → genormaliseerd', () => {
@@ -91,16 +91,16 @@ test('normalizeStatus: LIVE/live/STANDBY → genormaliseerd', () => {
 });
 
 test('extractDomainCandidates: URL-hosts, kale IP\'s, gequoteerde hosts, TLD .ai/.cloud/.uk; file-ext en code-identifiers niet', () => {
-  const text = 'zie https://api.klantnaam.ai/x, IP 10.0.0.8, "klantnaam.cloud", `klantnaam.fr`, bestand tokens.json, key \'spacing.containerMax\', a.klantnaam.example';
+  const text = 'zie https://api.klantnaam.ai/x, IP 10.0.0.8, "klantnaam.cloud", `klantnaam.fr`, bestand tokens.json, key \'spacing.containerMax\', a.bsss-proef-final-4.example';
   const c = extractDomainCandidates(text, { genericText: text });
   assert.ok(c.has('api.klantnaam.ai'), 'TLD .ai moet worden gevlagd');
   assert.ok(c.has('10.0.0.8'), 'kale IP moet worden gevlagd');
   assert.ok(c.has('klantnaam.cloud'), 'gequoteerde host moet worden gevangen');
   assert.ok(c.has('klantnaam.fr'), 'backtick-prose (genericText) moet worden gevangen');
-  assert.ok(c.has('a.klantnaam.example'));
+  assert.ok(c.has('a.bsss-proef-final-4.example'));
   assert.ok(!c.has('spacing.containermax'), 'camelCase code-identifier is geen domein');
   assert.ok(isNeutralOrAllowed('tokens.json'), 'bestandsextensie wordt niet als domein geflagd');
-  assert.ok(isNeutralOrAllowed('a.klantnaam.example'));
+  assert.ok(isNeutralOrAllowed('a.bsss-proef-final-4.example'));
   assert.ok(isNeutralOrAllowed('x.invalid'));
   assert.ok(!isNeutralOrAllowed('api.klantnaam.ai'));
   assert.ok(!isNeutralOrAllowed('10.0.0.8'));
@@ -278,7 +278,7 @@ test('e2e validate-content: drift op naam+waarde — verdwenen variabele met dub
 
 test('e2e validate-governance: standby preview_url exact = hoofddomein → exit 1; substring-variant → géén fout (exacte compare)', () => {
   const dirExact = makeFixture((d) => {
-    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://a.klantnaam.example"', 'preview_url: "https://www.klantnaam.example"'));
+    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://a.bsss-proef-final-4.example"', 'preview_url: "https://www.bsss-proef-final-4.example"'));
   });
   try {
     const r = runScript(dirExact, 'validate-governance.mjs');
@@ -288,7 +288,7 @@ test('e2e validate-governance: standby preview_url exact = hoofddomein → exit 
     rmSync(dirExact, { recursive: true, force: true });
   }
   const dirSub = makeFixture((d) => {
-    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://a.klantnaam.example"', 'preview_url: "https://www.klantnaam.example.evil.example"'));
+    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://a.bsss-proef-final-4.example"', 'preview_url: "https://www.bsss-proef-final-4.example.evil.example"'));
   });
   try {
     const r = runScript(dirSub, 'validate-governance.mjs');
@@ -300,7 +300,7 @@ test('e2e validate-governance: standby preview_url exact = hoofddomein → exit 
 
 test('e2e validate-governance: STANDBY-rij in de tabel met hoofddomein als URL → exit 1', () => {
   const dir = makeFixture((d) => {
-    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('`https://a.klantnaam.example` (staging/preview-placeholder)', '`https://www.klantnaam.example` (staging/preview-placeholder)'));
+    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('`https://a.bsss-proef-final-4.example` (staging/preview-placeholder)', '`https://www.bsss-proef-final-4.example` (staging/preview-placeholder)'));
   });
   try {
     const r = runScript(dir, 'validate-governance.mjs');
@@ -348,7 +348,7 @@ test('e2e validate-governance: live_variant=a zónder approved_by/approval_ref/r
 
 test('e2e validate-governance: generieke domeinvlagging — .ai/.cloud/kale IP in een getrackt bestand → exit 1; .example ok', () => {
   const dir = makeFixture((d) => {
-    write(d, 'NOTES.md', 'Zie https://api.klantnaam.ai/x en 10.0.0.8 — controle: a.klantnaam.example is ok.\n');
+    write(d, 'NOTES.md', 'Zie https://api.klantnaam.ai/x en 10.0.0.8 — controle: a.bsss-proef-final-4.example is ok.\n');
   });
   try {
     const r = runScript(dir, 'validate-governance.mjs');

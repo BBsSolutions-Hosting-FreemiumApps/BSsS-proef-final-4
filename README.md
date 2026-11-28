@@ -1,6 +1,6 @@
-# agency-starter-4layers
+# BSsS-proef-final-4
 
-Agency starter-template met Basis 0 (Figma tokens &amp; content) + 3 varianten (Edge/Node-renderer, WordPress/CrocoBuilder, Next.js/App) — altijd maximaal 1 variant live.
+Klantkopie van de agency-starter-4layers-template — Basis 0 (gestart 28-11-2026 vanaf template-main d94cc44, 71 tests groen; gewenste variant voor dit project: A/Edge) (Figma tokens &amp; content) + 3 varianten (Edge/Node-renderer, WordPress/CrocoBuilder, Next.js/App) — altijd maximaal 1 variant live.
 
 ## Aanlooproute
 - `AGENTS.md` — vaste workflow- en governanceregels; lees dit eerst (inclusief het goedkeurings- en rollbackpad én de vaste agentrollen en taakvolgorde, sectie 5).
@@ -12,7 +12,7 @@ Agency starter-template met Basis 0 (Figma tokens &amp; content) + 3 varianten (
 - `.github/` — CI-gate (`workflows/validate.yml`), `CODEOWNERS` en de PR-template; `scripts/` bevat de validators en de tokens-generator (`generate-tokens-css.mjs`, incl. `--check` voor CI).
 - `docs/` — statische documentatie-overzichtspagina voor GitHub Pages (`docs/index.html`, `noindex, nofollow`) met interactieve startchecklist (`docs/checklist.html`: afvinken per fase, export als GitHub-issue of download als Markdown); publiceer uitsluitend deze map (Pages-source: `main` / `docs`) zodat `basis-0/`, `scripts/` en variant-code niet publiek bereikbaar zijn.
 
-## Zo start je een klantkopie
-1. Kopieer deze template en vul de placeholders in: `[Klantnaam]`, de DNS-neutrale domeinplaceholders (`.example` → het echte klantdomein), vervang de org/repo-URL's in `docs/` (`github.com/[org]/[repo]` → eigen org/repo) en vervang `@BenjaminSmitBBsS` in `.github/CODEOWNERS` door het eigen GitHub-account of team.
-2. Wijs in `STATUS.md` exact één variant aan als `LIVE` — statuscommit altijd vóór de DNS-mutatie (zie het wissel-overzicht).
-3. Schakel branch protection in op `main` in GitHub: required pull-request reviews (CODEOWNERS) + required statuscheck `Validate` — zie `AGENTS.md`, sectie 4.
+## Herkomst
+Deze repository is de eerste echte klantkopie van de template [agency-starter-4layers](https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers), gestart op 28-11-2026 vanaf main (d94cc44, 71 tests groen). Het starten van een nieuwe klantkopie staat beschreven in de template-repo (README "Zo start je een klantkopie" en docs/checklist.html, Fase 1).
+
+Openstaande eenmalige instellingen voor deze repo: branch protection op `main` (required pull-request reviews via CODEOWNERS + required statuscheck `Validate`), GitHub Pages-source `main`/`docs` en automatisch head branches verwijderen (zie issue #1).
