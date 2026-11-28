@@ -17,9 +17,9 @@ variants:
   a:
     status: standby                    # standby | live
     preview_url: "https://a.bsss-proef-final-4.example"
-    basis0_commit: "d94cc443607078f7c09cbf85f8487b4dcc3aaac8"  # kopie-start: identiek aan agency-starter-4layers main d94cc44 (28-11-2026)
+    basis0_commit: "710071489dda46a4d57bd4e0e2c45c2080c65510"  # Ronde 2 (Fase 2) merge: proefpalet + proefcontent (PR #4, 28-11-2026)
     deploy_commit: "n.v.t. (proef)" # in deze proef draait geen preview-deploy — preview_url is een DNS-neutrale placeholder
-    test_status: "pass 2026-11-28 — node --test, 71 tests (overgenomen van agency-starter-4layers main d94cc44; CI-run in deze repo via PR #2)"  # staging-preview n.v.t. in deze proef
+    test_status: "pass 2026-11-28 — node --test, 71 tests (CI-run via PR #4; lokaal: validate-content, tokens --check, build-smoke en validate-governance groen)"  # staging-preview n.v.t. in deze proef
   b:
     status: standby
     preview_url: "https://staging.bsss-proef-final-4.example"
@@ -42,7 +42,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 
 - **Live domein (bestemming voor de LIVE-variant):** `https://www.bsss-proef-final-4.example` (DNS-neutrale placeholder — proef zonder echt domein; te vervangen bij klantprovisioning)
 - **Actieve LIVE-variant:** geen (klantkopie) — gewenste route: variant A (Edge); LIVE pas bij de eerste livegang (Fase 5, status altijd vóór DNS)
-- **Laatste sync met Basis 0:** Variant A synchroon met de kopie-start (`d94cc44`, tests `pass 2026-11-28` — zie frontmatter); B en C: n.v.t. (klantkopie)
+- **Laatste sync met Basis 0:** Variant A synchroon met de Ronde 2-merge (`7100714`, Fase 2: proefpalet + proefcontent, tests `pass 2026-11-28` — zie frontmatter); B en C: n.v.t. (klantkopie)
 
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
