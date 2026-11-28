@@ -278,7 +278,7 @@ test('e2e validate-content: drift op naam+waarde — verdwenen variabele met dub
 
 test('e2e validate-governance: standby preview_url exact = hoofddomein → exit 1; substring-variant → géén fout (exacte compare)', () => {
   const dirExact = makeFixture((d) => {
-    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://bsss-proef-final-4.pages.dev"', 'preview_url: "https://www.bsss-proef-final-4.example"'));
+    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://staging.bsss-proef-final-4.example"', 'preview_url: "https://proef.bbss.pro"'));
   });
   try {
     const r = runScript(dirExact, 'validate-governance.mjs');
@@ -288,7 +288,7 @@ test('e2e validate-governance: standby preview_url exact = hoofddomein → exit 
     rmSync(dirExact, { recursive: true, force: true });
   }
   const dirSub = makeFixture((d) => {
-    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://bsss-proef-final-4.pages.dev"', 'preview_url: "https://www.bsss-proef-final-4.example.evil.example"'));
+    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('preview_url: "https://staging.bsss-proef-final-4.example"', 'preview_url: "https://www.proef.bbss.pro.evil.example"'));
   });
   try {
     const r = runScript(dirSub, 'validate-governance.mjs');
@@ -300,23 +300,23 @@ test('e2e validate-governance: standby preview_url exact = hoofddomein → exit 
 
 test('e2e validate-governance: STANDBY-rij in de tabel met hoofddomein als URL → exit 1', () => {
   const dir = makeFixture((d) => {
-    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('`https://bsss-proef-final-4.pages.dev` (staging/preview — Cloudflare Pages, noindex)', '`https://www.bsss-proef-final-4.example` (staging/preview — Cloudflare Pages, noindex)'));
+    write(d, 'STATUS.md', read(d, 'STATUS.md').replace('`https://staging.bsss-proef-final-4.example` (staging-placeholder — het hoofddomein is bestemming, geen actieve status)', '`https://proef.bbss.pro` (staging-placeholder — het hoofddomein is bestemming, geen actieve status)'));
   });
   try {
     const r = runScript(dir, 'validate-governance.mjs');
     assert.equal(r.code, 1);
-    assert.match(r.out, /Variant A.*hoofddomein/s);
+    assert.match(r.out, /Variant B.*hoofddomein/s);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 });
 
-test('e2e validate-governance: live_variant=a zónder approved_by/approval_ref/rollback_target → exit 1; mét (en genormaliseerde LIVE) → groen', () => {
+test('e2e validate-governance: live-stand zónder approved_by/approval_ref/rollback_target → exit 1; mét (en genormaliseerde LIVE/live) → groen', () => {
   const dirMissing = makeFixture((d) => {
-    let s = read(d, 'STATUS.md');
-    s = s.replace('live_variant: none', 'live_variant: a');
-    s = s.replace(/^  a:\r?\n\s+status: standby/m, '  a:\n    status: live');
-    s = s.replace('| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `STANDBY`', '| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `LIVE`');
+    let s = read(d, 'STATUS.md'); // echte STATUS.md is live_variant: a met gevulde last_switch
+    s = s.replace('approved_by: "Ben TurnOK (projecteigenaar)"', 'approved_by: null');
+    s = s.replace('approval_ref: "issue 7 — routekeuze livegang op subdomein (29-11-2026)"', 'approval_ref: null');
+    s = s.replace('rollback_target: "staging-deployment f36ea547 op bsss-proef-final-4.pages.dev (DNS-record verwijderen, status terug naar none/standby)"', 'rollback_target: null');
     write(d, 'STATUS.md', s);
   });
   try {
@@ -329,13 +329,9 @@ test('e2e validate-governance: live_variant=a zónder approved_by/approval_ref/r
     rmSync(dirMissing, { recursive: true, force: true });
   }
   const dirOk = makeFixture((d) => {
-    let s = read(d, 'STATUS.md');
-    s = s.replace('live_variant: none', 'live_variant: a');
-    s = s.replace(/^  a:\r?\n\s+status: standby/m, '  a:\n    status: LIVE'); // uppercase → genormaliseerd
-    s = s.replace('| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `STANDBY`', '| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `LIVE`');
-    s = s.replace('approved_by: null', 'approved_by: "Projecteigenaar"');
-    s = s.replace('approval_ref: null', 'approval_ref: "PR #99"');
-    s = s.replace('rollback_target: null', 'rollback_target: "a"');
+    let s = read(d, 'STATUS.md'); // echte STATUS.md is al de geldige live-stand
+    s = s.replace(/^  a:\r?\n\s+status: live/m, '  a:\n    status: LIVE'); // uppercase → genormaliseerd
+    s = s.replace('| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `LIVE`', '| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `live`'); // lowercase → genormaliseerd
     write(d, 'STATUS.md', s);
   });
   try {

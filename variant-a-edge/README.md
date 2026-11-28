@@ -1,6 +1,6 @@
 # Variant A: Edge / Node-renderer (statisch, geen dependencies)
 
-**Status:** `STANDBY` (tenzij anders vermeld in `STATUS.md`)
+**Status:** `LIVE` (sinds 2026-11-29 — zie `STATUS.md`; live op `https://proef.bbss.pro`)
 
 ## Overzicht
 Deze variant is een statische, light-weight opzet: een **dependency-vrije Node/Edge-renderer** (`src/`, pure ESM — geen framework, geen client-side JS). In de klantkopie mag dit evengoed als pure HTML5/CSS/JS of een statische site-bron worden uitgewerkt. De opmaak en structuur zijn gebaseerd op de centrale bron in `basis-0/`.
@@ -13,7 +13,7 @@ Deze variant is een statische, light-weight opzet: een **dependency-vrije Node/E
 1. **Synchronisatie:** Haal altijd de nieuwste versie van `tokens.json`/`tokens.css` en `pages.json` op voordat je wijzigingen doorvoert.
 2. **Lokale ontwikkeling:** `node src/serve.mjs` (lokale preview-server) of `node src/build.mjs` gevolgd door een statische server over `dist/`. De build is **default een preview-build** (noindex via meta én `_headers`); `node src/build.mjs --production` bouwt de productie-versie (géén noindex-meta, géén `_headers`, indexeerbaar). `node src/serve.mjs` is fail-safe: alleen een expliciete `NODE_ENV=production` is productie — bij ontbrekende `NODE_ENV` gedraagt de server zich als preview (noindex).
 3. **Testen:** Controleer op desktop/mobiel: layout, links, formulieren en console-fouten.
-4. **Deploy:** Na goedkeuring wordt de preview-build gepusht naar `https://bsss-proef-final-4.pages.dev` (Cloudflare Pages staging, noindex via meta én `X-Robots-Tag`) — de staging-host staat als bewuste uitzondering in de governance-allowlist (`scripts/validate-governance.mjs`).
+4. **Deploy:** De preview-build staat op `https://bsss-proef-final-4.pages.dev` (Cloudflare Pages staging, noindex via meta én `X-Robots-Tag`) — de staging-host staat als bewuste uitzondering in de governance-allowlist (`scripts/validate-governance.mjs`). De productie-build (`--production`, indexeerbaar) staat sinds Fase 5 (2026-11-29) live op `https://proef.bbss.pro` (Pages custom domain, statuscommit vóór de DNS-mutatie).
 5. **Live-wissel (status altijd vóór DNS):** bij een wissel naar deze variant eerst `STATUS.md` bijwerken in één statuscommit — oude variant op `STANDBY` én deze variant op `LIVE`, atomair — en pas daarna DNS/routing muteren; daarna verificatie op live en rollback (DNS én status terug) bij falen. Zie het wissel-overzicht in `STATUS.md`.
 
 ## Preview & debug (publieke pagina's)
