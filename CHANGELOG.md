@@ -7,6 +7,21 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - **Sync-checkboxsemantiek:** `[ ]` = sync/test voor die variant is nog niet uitgevoerd; `[x]` = uitgevoerd, met vermelding van het type (`bronwijziging`, `documentatie-sync`, `staging-geverifieerd`, `live-deployed`). Wie de wijziging doorvoert, vinkt af — met verwijzing naar de commit of PR waar dat vastligt.
 - Een open `[ ]`-vinkje bij een variant **blokkeert** een live-wissel naar die variant totdat de sync is uitgevoerd en afgevinkt (zie het wissel-overzicht in `STATUS.md`, stap 1).
 
+## [2026-11-28] - Fase 4: variant A naar Cloudflare Pages staging
+### auteur
+- Vibe (regisseur-bouwer) in Ronde 3 (issue #5, PR #6); route (Cloudflare Pages, URL ook in STATUS.md) goedgekeurd door BenjaminSmitBBsS (projecteigenaar).
+### reden
+- Fase 4 van de startchecklist (docs/checklist.html): variant A (Edge) krijgt een echte staging-omgeving op Cloudflare Pages. Lokaal zijn de Fase 4-checks al groen: build (preview, noindex via meta én `_headers`), links (alle navigatie-/cta-hrefs bestaan), geen scripts (geen console-fouten mogelijk), geen formulieren in de proefcontent (n.v.t.), geen interne/meta-lekken in de output. Root-absolute links vereisen hosting op een domein-root: een eigen subdomein op Cloudflare Pages voldoet; subpad-hosting zou een renderer-uitbreiding vergen.
+### Gewijzigd
+- `scripts/validate-governance.mjs`: `ALLOWED_HOSTS` uitgebreid met `bsss-proef-final-4.pages.dev` (staging-host variant A, bewuste klantkopie-uitzondering met comment).
+- `STATUS.md`: `variants.a.preview_url` → `https://bsss-proef-final-4.pages.dev`; `deploy_commit` voorbereid ("volgt na de Fase 4-deploy (statuscommit)"); `test_status` voorbereid op de staging-healthcheck; tabel-rij Variant A synchroon. `live_variant` blijft `none` — dit is staging, geen live-wissel.
+- `docs/index.html` en `variant-a-edge/README.md`: Variant A-URL synchroon (readme-sync).
+- `scripts/test/validators.test.mjs`: STATUS.md-e2e-naalden synchroon met de nieuwe `preview_url` en tabel-cel.
+### Sync-status naar varianten
+- [ ] Variant A (Edge / Node-renderer) — staging-deploy naar `bsss-proef-final-4.pages.dev` + healthcheck (pagina's 200, `X-Robots-Tag: noindex`, links, geen debug-JSON) volgen direct na de merge van deze PR; wordt afgevinkt en in `STATUS.md` vastgelegd in een aparte statuscommit (issue #5)
+- [ ] Variant B (WordPress) — n.v.t. in deze proef (geen B-omgeving; sync vereist vóór een eventuele livegang van B)
+- [ ] Variant C (Next.js / App) — n.v.t. in deze proef (idem)
+
 ## [2026-11-28] - Fase 2: proef-tokens en proefcontent voor Basis 0
 ### auteur
 - Vibe (regisseur-bouwer) in Ronde 2 (issue #3, PR #4); opdracht goedgekeurd door BenjaminSmitBBsS (projecteigenaar).
