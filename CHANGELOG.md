@@ -20,6 +20,7 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - STATUS.md-herkomst: variant A `basis0_commit` = kopie-start `d94cc44`; template-rondereferenties vervangen door klantkopie-notities. `live_variant` blijft `none` (geen live-wissel in deze ronde).
 - README.md en docs/index.html: kopieer-instructiesecties vervangen door herkomst-secties.
 - variant-a-edge/test/guard.test.mjs: render-assertie gesynchroniseerd met de ingevulde klantnaam (de home-titel bevat nu `BSsS-proef-final-4` in plaats van de placeholder `[Klantnaam]`; CI-fix na rode Validate-run).
+- variant-a-edge/src/guard.mjs: gedeelde-waarde-uitzondering uitgebreid — een interne waarde die als deel van een publieke waarde voorkomt (bijv. de klantnaam in paginatitels) is geen lek meer. In de template was `meta.brandName` een placeholder; in de klantkopie is het de echte klantnaam. Hiaat in de guard-semantiek van de template; gemeld voor terugvoer naar agency-starter-4layers.
 ### Sync-status naar varianten
 - [x] Variant A (Edge / Node-renderer) — bronwijziging: Fase 1-doorvoering in deze ronde (issue #1, PR #2)
 - [x] Variant B (WordPress) — documentatie-sync: README-domeinplaceholders doorgezet (PR #2)
