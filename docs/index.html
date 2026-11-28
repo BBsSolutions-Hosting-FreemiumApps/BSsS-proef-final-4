@@ -90,7 +90,7 @@
   <main class="container">
     <section>
       <h2>Huidige status (STATUS.md)</h2>
-      <p>Deze tabel is de mens-leesbare weergave van de machine-leesbare status in <code>STATUS.md</code> (YAML-frontmatter: <code>live_variant: none</code>). In de starter is nog <strong>geen</strong> variant <code>LIVE</code>; bij de eerste livegang wordt in de klantkopie exact één variant (A, B of C) aangewezen.</p>
+      <p>Deze tabel is de mens-leesbare weergave van de machine-leesbare status in <code>STATUS.md</code> (YAML-frontmatter: <code>live_variant: a</code>). Variant A (Edge) is sinds 2026-11-29 <code>LIVE</code> in deze klantkopie; de overige varianten staan op <code>STANDBY</code> (maximaal 1 live).</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -98,13 +98,13 @@
           </thead>
           <tbody>
             <tr><td><strong>Basis 0</strong></td><td>Figma + Tokens + Content</td><td class="status">BRON</td><td><code>/basis-0/</code> (intern)</td></tr>
-            <tr><td><strong>Variant A</strong></td><td>Edge / Node-renderer (statisch, geen dependencies)</td><td class="status">STANDBY</td><td><code>https://bsss-proef-final-4.pages.dev</code> (staging/preview — Cloudflare Pages, noindex)</td></tr>
+            <tr><td><strong>Variant A</strong></td><td>Edge / Node-renderer (statisch, geen dependencies)</td><td class="status">LIVE</td><td><code>https://proef.bbss.pro</code> (live — Cloudflare Pages; staging/preview: bsss-proef-final-4.pages.dev, noindex)</td></tr>
             <tr><td><strong>Variant B</strong></td><td>WordPress + CrocoBuilder</td><td class="status">STANDBY</td><td><code>https://staging.bsss-proef-final-4.example</code> (staging-placeholder — het hoofddomein is bestemming, geen actieve status)</td></tr>
             <tr><td><strong>Variant C</strong></td><td>Next.js / Sanity</td><td class="status">STANDBY</td><td><code>https://c.bsss-proef-final-4.example</code> (staging/preview-placeholder)</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="muted">Laatste sync met Basis 0: Variant A synchroon t/m <code>cfbdd83</code> (Ronde 5; tests <code>pass 2026-11-28</code> — 71 tests, Ronde 15); B en C: n.v.t. (template). Laatste live-wissel: nog niet uitgevoerd (<code>live_variant: none</code>, <code>approved_by: null</code>). De gezaghebbende, actuele status staat altijd in <code>STATUS.md</code> in de repository.</p>
+      <p class="muted">Laatste sync met Basis 0: Variant A synchroon met de Ronde 2-merge (Fase 2: proefpalet + proefcontent; 71 tests <code>pass</code>); B en C: n.v.t. (klantkopie). Laatste live-wissel: 2026-11-29 — Variant A (Edge) <code>LIVE</code> op <code>https://proef.bbss.pro</code> (approved_by: Ben TurnOK, approval_ref: issue 7). De gezaghebbende, actuele status staat altijd in <code>STATUS.md</code> in de repository.</p>
     </section>
 
     <section>
@@ -134,7 +134,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/BSsS-proef-final-4/tree/main/variant-a-edge">variant-a-edge/ — Edge / Node-renderer (STANDBY)</a></h3>
+        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/BSsS-proef-final-4/tree/main/variant-a-edge">variant-a-edge/ — Edge / Node-renderer (LIVE)</a></h3>
         <ul>
           <li>Reference-renderer met runtime-afdwinging van het publieke contract: <code>src/allowlist.mjs</code> (DTO-whitelist), <code>src/guard.mjs</code> (harde lek-blokkade), <code>src/render.mjs</code>, <code>src/server.mjs</code> (noindex, basic auth, debug hard-off in productie), <code>src/build.mjs</code> en <code>src/serve.mjs</code>.</li>
           <li><code>test/</code> — renderer-tests (allowlist, guard, server, build-smoke); samen met <code>scripts/test/</code> 71 tests in de CI-gate (Ronde 15).</li>
@@ -173,7 +173,7 @@
             <h2>Herkomst en instellingen</h2>
       <ol>
         <li>Deze repository is een klantkopie van de <a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers">agency-starter-4layers-template</a>, gestart op 28-11-2026 vanaf template-main (d94cc44, 71 tests groen). De Fase 1-placeholders zijn ingevuld in Ronde 1 (issue #1, PR #2); het domein blijft DNS-neutraal (<code>.example</code>) tot klantprovisioning.</li>
-        <li>Bij de eerste livegang: wijs in <code>STATUS.md</code> exact één variant aan als <code>LIVE</code> — statuscommit altijd vóór de DNS-mutatie (zie het wissel-overzicht). Gewenste route voor dit project: variant A (Edge).</li>
+        <li>De eerste livegang is uitgevoerd: variant A (Edge) staat sinds 2026-11-29 <code>LIVE</code> op <code>https://proef.bbss.pro</code> (statuscommit vóór de DNS-mutatie — zie het wissel-overzicht).</li>
         <li>Schakel branch protection in op <code>main</code> in GitHub: required pull-request reviews (CODEOWNERS) + required statuscheck <code>Validate</code> — zie <code>AGENTS.md</code>, sectie 4.</li>
       </ol>
     </section>
