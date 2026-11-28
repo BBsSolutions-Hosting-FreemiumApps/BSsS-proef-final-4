@@ -7,6 +7,21 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - **Sync-checkboxsemantiek:** `[ ]` = sync/test voor die variant is nog niet uitgevoerd; `[x]` = uitgevoerd, met vermelding van het type (`bronwijziging`, `documentatie-sync`, `staging-geverifieerd`, `live-deployed`). Wie de wijziging doorvoert, vinkt af — met verwijzing naar de commit of PR waar dat vastligt.
 - Een open `[ ]`-vinkje bij een variant **blokkeert** een live-wissel naar die variant totdat de sync is uitgevoerd en afgevinkt (zie het wissel-overzicht in `STATUS.md`, stap 1).
 
+## [2026-11-28] - Fase 2: proef-tokens en proefcontent voor Basis 0
+### auteur
+- Vibe (regisseur-bouwer) in Ronde 2 (issue #3, PR #4); opdracht goedgekeurd door BenjaminSmitBBsS (projecteigenaar).
+### reden
+- Fase 2 van de startchecklist (docs/checklist.html): Basis 0 vullen met een proefpalet en proefcontent voor alle vijf pagina's, zodat variant A renderbaar en testbaar is zonder echte klantdata. Proef zonder echt domein: DNS-neutrale `.example`-verwijzingen blijven staan; `live_variant` blijft `none`.
+### Gewijzigd
+- `basis-0/tokens/tokens.json`: kleurgroep ingevuld met proefpalet (teal-groen: `primary` `#0f766e`, `surface` `#f2f7f6`, `text` `#0f2420`, `textMuted` `#4a5f5a`, `border` `#d6e2de`); overige token-groepen ongewijzigd.
+- `basis-0/tokens/tokens.css`: geregenereerd met `node scripts/generate-tokens-css.mjs`; `--check` groen (geen drift).
+- `basis-0/content/pages.json`: placeholder-teksten vervangen door proefcontent op alle vijf pagina's (hero, highlights, page-headers, contact-block); sectietypes en structuur ongewijzigd — geen nieuw sectietype, dus `pages.schema.json` en de tabel in `basis-0/content/README.md` ongewijzigd (checklist-item b4 n.v.t.).
+- STATUS.md: ongewijzigd in deze ronde; `variants.a.basis0_commit` wordt direct na de merge bijgewerkt naar de merge-commit in een aparte statuscommit (test_status via de CI-run van PR #4).
+### Sync-status naar varianten
+- [x] Variant A (Edge / Node-renderer) — bronwijziging: build-smoke lokaal groen tegen de nieuwe content (issue #3, PR #4)
+- [ ] Variant B (WordPress) — n.v.t. in deze proef (geen B-omgeving; sync vereist vóór een eventuele livegang van B)
+- [ ] Variant C (Next.js / App) — n.v.t. in deze proef (idem)
+
 ## [2026-11-28] - Klantkopie gestart (BSsS-proef-final-4)
 ### auteur
 - BenjaminSmitBBsS (projecteigenaar) — plan goedgekeurd; uitgevoerd door Vibe (regisseur-bouwer) in Ronde 1 (issue #1, PR #2).
