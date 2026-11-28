@@ -177,6 +177,7 @@ if (isMain) {
     'github.com',  // infrastructuur-host (klikbare GitHub-verwijzingen in docs/; geen klantdomein)
     'localhost',   // lokale preview-server (serve.mjs)
     'bsss-proef-final-4.pages.dev', // staging-host variant A (Fase 4, Cloudflare Pages, noindex) — bewuste klantkopie-uitzondering; zie STATUS.md variants.a.preview_url
+    'proef.bbss.pro', // live-host variant A (Fase 5, Cloudflare Pages custom domain, subdomein van het eigenaarsdomein) — bewuste klantkopie-uitzondering; zie STATUS.md live_domain
   ]);
   // CHANGELOG-vrijstelling BEWUST BEPERKT (gedocumenteerd): het log documenteert historisch
   // (Ronde 1) welke placeholder-domeinen zijn vervangen — alléén die vier historische namen
