@@ -90,7 +90,7 @@ test('guard blokkeert een interne veldwaarde van een geneste interne key', () =>
 
 test('gedeelde placeholders ([Klantnaam]) en publieke waarden zijn géén false positives', () => {
   const html = renderPage({ source: realSource, slug: '/', noindex: true, debug: false });
-  assert.ok(html.includes('[Klantnaam]'), 'placeholder hoort in de publieke titel');
+  assert.ok(html.includes('BSsS-proef-final-4'), 'klantnaam hoort in de publieke titel');
   assert.doesNotThrow(() => assertNoInternalLeak(html, realSource));
   assert.doesNotThrow(() => assertNoInternalLeak('<h1>[Klantnaam] — publieke titel</h1>', realSource));
   // te korte interne waarden (bijv. meta.language "nl") mogen de pagina niet blokkeren
