@@ -20,10 +20,10 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 ### Live-wissel (volgens de wissel-conventies)
 - Vóórstatus: `live_variant: none` (alle varianten `STANDBY`). Nástatus: `live_variant: a` (Variant A `LIVE`, B/C `STANDBY`) — atomair in één commit.
 - Approver: Ben TurnOK (projecteigenaar) — vastgelegd in `STATUS.md` (`last_switch.approved_by` + `approval_ref`: issue 7, routekeuze 29-11-2026).
-- Routecontrole + DNS: pas ná de merge van deze PR — Cloudflare Pages custom domain `proef.bbss.pro` + DNS-record; productie-build (`node variant-a-edge/src/build.mjs --production`, indexeerbaar); healthcheck op live daarna; resultaten worden in een aparte statuscommit vastgelegd (`deploy_commit` + `test_status`).
+- Routecontrole + DNS: uitgevoerd ná de squash-merge van PR #8 (main 7dbdff76) — Cloudflare Pages custom domain `proef.bbss.pro` + CNAME-record (proxied); productie-build (`node variant-a-edge/src/build.mjs --production`, indexeerbaar) geüpload als productie-deployment b951422f; healthcheck op live pass (alle 7 pagina's/assets HTTP 200, byte-identiek aan de lokale productie-build, geen noindex); resultaten vastgelegd in de aparte statuscommit op main (`deploy_commit` + `test_status`).
 - Rollbackdoel: staging-deployment f36ea547 op bsss-proef-final-4.pages.dev (DNS-record verwijderen, status terug naar none/standby) — bij falen DNS én `STATUS.md` terug.
 ### Sync-status naar varianten
-- [x] Variant A (Edge / Node-renderer) — live-deployed: staging-geverifieerd (Fase 4, deployment f36ea547, healthcheck pass 2026-11-29) én wissel naar `LIVE` vastgelegd in deze ronde met vastgelegde goedkeuring (issue 7); de DNS-koppeling + productie-deploy + healthcheck op `proef.bbss.pro` volgen direct na de merge en worden in een aparte statuscommit vastgelegd
+- [x] Variant A (Edge / Node-renderer) — live-deployed: staging-geverifieerd (Fase 4, deployment f36ea547, healthcheck pass 2026-11-29) én wissel naar `LIVE` vastgelegd in deze ronde met vastgelegde goedkeuring (issue 7); de DNS-koppeling + productie-deploy + healthcheck op `proef.bbss.pro` zijn na de merge uitgevoerd en in de aparte statuscommit vastgelegd (CNAME proxied, deployment b951422f, healthcheck pass 2026-11-29)
 - [ ] Variant B (WordPress) — n.v.t. in deze proef (geen B-omgeving; sync vereist vóór een eventuele livegang van B)
 - [ ] Variant C (Next.js / App) — n.v.t. in deze proef (idem)
 

@@ -18,8 +18,8 @@ variants:
     status: live                       # standby | live
     preview_url: "https://bsss-proef-final-4.pages.dev"  # Fase 4 staging (Cloudflare Pages, noindex); de staging-host staat in de governance-allowlist; de live-URL staat in live_domain (proef.bbss.pro)
     basis0_commit: "710071489dda46a4d57bd4e0e2c45c2080c65510"  # Ronde 2 (Fase 2) merge: proefpalet + proefcontent (PR #4, 28-11-2026)
-    deploy_commit: "7f42704ad7b6537bf8c865b750a62fa3361d026d" # Fase 4-staging via Cloudflare Pages (main); deployment f36ea547, healthcheck pass 2026-11-29
-    test_status: "pass 2026-11-29 — healthcheck staging: alle 7 pagina's/assets HTTP 200 en byte-identiek aan de lokale build (md5-vergelijking), X-Robots-Tag: noindex aanwezig, links binnen de staging-host OK; lokale suite 71 tests groen (28-11-2026)"  # staging: bsss-proef-final-4.pages.dev
+    deploy_commit: "7dbdff768694cd715f75c5bf6c5465350df5658c" # Fase 5 live via Cloudflare Pages (main, PR #8 squash-merge); productie-deployment b951422f, custom domain proef.bbss.pro, healthcheck pass 2026-11-29
+    test_status: "pass 2026-11-29 — healthcheck live: alle 7 pagina's/assets HTTP 200 en byte-identiek aan de lokale productie-build (md5-vergelijking op de productie-deployment), geen X-Robots-Tag en geen noindex-meta op live, directory-redirect contact/ OK; op proef.bbss.pro camoufleert Cloudflare het mailadres op de contactpagina (zone-feature e-mailbescherming, geen deployverschil); lokale suite 71 tests groen (28-11-2026)"  # live: proef.bbss.pro
   b:
     status: standby
     preview_url: "https://staging.bsss-proef-final-4.example"
