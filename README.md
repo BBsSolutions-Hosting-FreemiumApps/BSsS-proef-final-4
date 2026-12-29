@@ -3,6 +3,10 @@
 Klantkopie van de agency-starter-4layers-template — Basis 0 (gestart 28-11-2026 vanaf template-main d94cc44, 71 tests groen; gewenste variant voor dit project: A/Edge) (Figma tokens &amp; content) + 3 varianten (Edge/Node-renderer, WordPress/CrocoBuilder, Next.js/App) — altijd maximaal 1 variant live.
 
 ## Aanlooproute
+
+![Preview](preview.png)
+
+
 - `AGENTS.md` — vaste workflow- en governanceregels; lees dit eerst (inclusief het goedkeurings- en rollbackpad én de vaste agentrollen en taakvolgorde, sectie 5).
 - `STATUS.md` — huidige live-status: machine-leesbare frontmatter, status­tabel en het canonieke wissel-overzicht (status vóór DNS).
 - `CHANGELOG.md` — log van wijzigingen, sync-status en live-wissels (incl. checkboxsemantiek).
